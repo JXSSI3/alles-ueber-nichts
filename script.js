@@ -116,3 +116,46 @@ document.addEventListener("DOMContentLoaded", () => {
         lightboxImg.src = "";
     }
 });
+
+/* =========================
+   NICHTS TUN – Mini Game
+========================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("nothing-btn");
+  const timerDisplay = document.getElementById("nothing-timer");
+  const message = document.getElementById("nothing-message");
+
+  if (!btn) return;
+
+  let seconds = 0;
+  let interval = null;
+  let isRunning = false;
+
+  const messages = [
+    { time: 10, text: "Du hältst länger durch als erwartet." },
+    { time: 30, text: "Das Nichts beginnt, dich wahrzunehmen." },
+    { time: 60, text: "Eine ganze Minute. Beeindruckend unproduktiv." },
+    { time: 120, text: "Zwei Minuten absichtlicher Leere." },
+    { time: 180, text: "Du bist dem Nichts näher gekommen." }
+  ];
+
+  btn.addEventListener("click", () => {
+    if (isRunning) return;
+
+    isRunning = true;
+    btn.textContent = "LÄUFT…";
+    btn.style.opacity = "0.5";
+    btn.style.pointerEvents = "none";
+
+    interval = setInterval(() => {
+      seconds++;
+      timerDisplay.textContent = `\( {seconds} Sekunde \){seconds === 1 ? "" : "n"} im Nichts`;
+
+      const msg = messages.find(m => m.time === seconds);
+      if (msg) {
+        message.textContent = msg.text;
+      }
+    }, 1000);
+  });
+});
