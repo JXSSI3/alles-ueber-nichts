@@ -737,7 +737,7 @@ footer a:hover {
 }
 
 /* =========================
-   NICHTS TUN (Mini-Spiel)
+   NICHTS TUN
 ========================= */
 
 .nothing-game {
@@ -748,27 +748,12 @@ footer a:hover {
   margin-top: 20px;
 }
 
-.nothing-timer {
-  font-size: 14px;
-  letter-spacing: 2px;
-  opacity: 0.7;
-}
-
-.nothing-message {
-  font-size: 15px;
-  color: rgba(255,255,255,0.6);
-  max-width: 400px;
-  text-align: center;
-  min-height: 24px;
-  transition: opacity 0.4s;
-}
-
 .nothing-button {
   display: inline-block;
-  padding: 16px 30px;
+  padding: 16px 32px;
   color: white;
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.55);
   border-radius: 50px;
   font-size: 12px;
   letter-spacing: 2px;
@@ -778,4 +763,18 @@ footer a:hover {
 
 .nothing-button:hover {
   background: rgba(255,255,255,0.1);
+}
+
+.nothing-timer {
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+.nothing-message {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  max-width: 420px;
+  text-align: center;
+  min-height: 24px;
 }
