@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { time: 10, text: "Du hältst länger durch als erwartet." },
     { time: 30, text: "Das Nichts beginnt, dich wahrzunehmen." },
     { time: 60, text: "Eine ganze Minute. Beeindruckend unproduktiv." },
-    { time: 120, text: "Zwei Minuten absichtlicher Leere." },
-    { time: 180, text: "Du bist dem Nichts näher gekommen." }
+    { time: 90, text: "Die Struktur der Seite wird instabil." },
+    { time: 120, text: "Alles beginnt sich aufzulösen." }
   ];
 
   btn.addEventListener("click", () => {
@@ -152,10 +152,48 @@ document.addEventListener("DOMContentLoaded", () => {
       seconds++;
       timerDisplay.textContent = `\( {seconds} Sekunde \){seconds === 1 ? "" : "n"} im Nichts`;
 
+      // Nachrichten anzeigen
       const msg = messages.find(m => m.time === seconds);
       if (msg) {
         message.textContent = msg.text;
       }
+
+      // Ab 90 Sekunden: leichte Störungen
+      if (seconds === 90) {
+        document.body.style.transition = "filter 2s";
+        document.body.style.filter = "contrast(1.2) brightness(0.9)";
+      }
+
+      // Ab 110 Sekunden: stärkere Verzerrung
+      if (seconds === 110) {
+        document.body.style.filter = "contrast(1.4) brightness(0.75) blur(1px)";
+        document.querySelectorAll(".section, .navigation, footer").forEach(el => {
+          el.style.transition = "transform 1.5s, opacity 1.5s";
+          el.style.transform = `rotate(${Math.random() * 2 - 1}deg)`;
+        });
+      }
+
+      // Ab 125 Sekunden: starkes Auseinanderbrechen
+      if (seconds === 125) {
+        document.body.style.filter = "contrast(1.8) brightness(0.5) blur(2px)";
+        document.querySelectorAll(".section, .navigation, footer").forEach(el => {
+          el.style.transform = `rotate(\( {Math.random() * 6 - 3}deg) translateY( \){Math.random() * 30 - 15}px)`;
+          el.style.opacity = "0.6";
+        });
+        message.textContent = "Die Seite hält dem Nichts nicht mehr stand.";
+      }
+
+      // Ab 140 Sekunden: Rauswurf
+      if (seconds === 140) {
+        clearInterval(interval);
+        message.textContent = "Du wurdest vom Nichts aufgenommen.";
+
+        setTimeout(() => {
+          // Seite wirklich verlassen
+          window.location.replace("https://www.google.com/search?q=alles+%C3%BCber+nichts");
+        }, 2500);
+      }
+
     }, 1000);
   });
 });
