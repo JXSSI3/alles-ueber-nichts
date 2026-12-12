@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const timerDisplay = document.getElementById("nothing-timer");
   const message = document.getElementById("nothing-message");
 
-  if (!btn) return;
+  if (!btn || !timerDisplay) return;
 
   let seconds = 0;
   let interval = null;
@@ -150,7 +150,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     interval = setInterval(() => {
       seconds++;
-      timerDisplay.textContent = `\( {seconds} Sekunde \){seconds === 1 ? "" : "n"} im Nichts`;
+
+      // Echten Timer-Text setzen
+      if (seconds === 1) {
+        timerDisplay.textContent = "1 Sekunde im Nichts";
+      } else {
+        timerDisplay.textContent = seconds + " Sekunden im Nichts";
+      }
 
       // Nachrichten anzeigen
       const msg = messages.find(m => m.time === seconds);
@@ -169,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.filter = "contrast(1.4) brightness(0.75) blur(1px)";
         document.querySelectorAll(".section, .navigation, footer").forEach(el => {
           el.style.transition = "transform 1.5s, opacity 1.5s";
-          el.style.transform = `rotate(${Math.random() * 2 - 1}deg)`;
+          el.style.transform = "rotate(" + (Math.random() * 2 - 1) + "deg)";
         });
       }
 
@@ -177,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (seconds === 125) {
         document.body.style.filter = "contrast(1.8) brightness(0.5) blur(2px)";
         document.querySelectorAll(".section, .navigation, footer").forEach(el => {
-          el.style.transform = `rotate(\( {Math.random() * 6 - 3}deg) translateY( \){Math.random() * 30 - 15}px)`;
+          el.style.transform = "rotate(" + (Math.random() * 6 - 3) + "deg) translateY(" + (Math.random() * 30 - 15) + "px)";
           el.style.opacity = "0.6";
         });
         message.textContent = "Die Seite hält dem Nichts nicht mehr stand.";
@@ -189,7 +195,6 @@ document.addEventListener("DOMContentLoaded", () => {
         message.textContent = "Du wurdest vom Nichts aufgenommen.";
 
         setTimeout(() => {
-          // Seite wirklich verlassen
           window.location.replace("https://www.google.com/search?q=alles+%C3%BCber+nichts");
         }, 2500);
       }
