@@ -339,7 +339,13 @@ if (seconds === 140) {
 
     // Nach kurzer Ruhephase Schwarz einblenden
     setTimeout(() => {
-        nothingScreen.classList.add("active");
+    nothingScreen.classList.add("active");
+}, 1000);
+
+        }
+
     }, 1000);
 
-}
+});
+
+});
