@@ -227,6 +227,7 @@ btn.addEventListener("click", () => {
 
         if (seconds === 125) {
 
+           document.body.classList.add("chaos-mode");
             document.body.style.filter =
                 "contrast(1.8) brightness(0.5) blur(2px)";
 
@@ -339,7 +340,13 @@ if (seconds === 140) {
 
     // Nach kurzer Ruhephase Schwarz einblenden
     setTimeout(() => {
-        nothingScreen.classList.add("active");
+    nothingScreen.classList.add("active");
+}, 1000);
+
+        }
+
     }, 1000);
 
-}
+});
+
+});
