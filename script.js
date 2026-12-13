@@ -309,30 +309,37 @@ btn.addEventListener("click", () => {
 
         }
 
+/* =========================
+   140 SEKUNDEN
+   DAS ENDE
+========================= */
 
-        /* =========================
-           140 SEKUNDEN
-           NICHTS BLEIBT
-        ========================= */
-
-   if (seconds === 140) {
+if (seconds === 140) {
 
     clearInterval(interval);
 
-    message.textContent =
-        "Du wurdest vom Nichts aufgenommen.";
+    // Alle Animationen und Störungen stoppen
+    document.body.classList.remove("chaos-mode");
 
+    document.querySelectorAll(".decay, .blob-decay").forEach(el => {
+        el.classList.remove("decay", "blob-decay");
+        el.style.animation = "none";
+        el.style.transform = "none";
+        el.style.translate = "none";
+        el.style.opacity = "1";
+    });
+
+    // Visuelle Verzerrungen entfernen
+    document.body.style.filter = "none";
+    document.body.style.transition = "none";
+
+    // Endscreen vorbereiten
+    const nothingScreen =
+        document.getElementById("nothing-screen");
+
+    // Nach kurzer Ruhephase Schwarz einblenden
     setTimeout(() => {
-
-        document.getElementById("nothing-screen")
-            .classList.add("active");
-
-    }, 2000);
-
-        }
-
+        nothingScreen.classList.add("active");
     }, 1000);
 
-});
-
-});
+}
