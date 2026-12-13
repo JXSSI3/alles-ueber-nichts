@@ -317,33 +317,41 @@ btn.addEventListener("click", () => {
 
 if (seconds === 140) {
 
+    // Timer stoppen
     clearInterval(interval);
 
-    // Alle Animationen und Störungen stoppen
-    document.body.classList.remove("chaos-mode");
-
-    document.querySelectorAll(".decay, .blob-decay").forEach(el => {
-        el.classList.remove("decay", "blob-decay");
-        el.style.animation = "none";
-        el.style.transform = "none";
-        el.style.translate = "none";
-        el.style.opacity = "1";
-    });
-
-    // Visuelle Verzerrungen entfernen
-    document.body.style.filter = "none";
-    document.body.style.transition = "none";
-
     // Endscreen vorbereiten
-    const nothingScreen =
-        document.getElementById("nothing-screen");
+    const nothingScreen = document.getElementById("nothing-screen");
 
-    // Nach kurzer Ruhephase Schwarz einblenden
-    setTimeout(() => {
+    // Schwarzen Bildschirm einblenden
     nothingScreen.classList.add("active");
-}, 1000);
 
-        }
+    // Warten, bis der Bildschirm vollständig schwarz ist
+    setTimeout(() => {
+
+        // Chaoszustand im Hintergrund zurücksetzen
+        document.body.classList.remove("chaos-mode");
+
+        // Zerfallsanimationen entfernen
+        document.querySelectorAll(".decay, .blob-decay").forEach(el => {
+
+            el.classList.remove("decay", "blob-decay");
+
+            // Ursprüngliche CSS-Einstellungen wiederherstellen
+            el.style.animation = "";
+            el.style.transform = "";
+            el.style.translate = "";
+            el.style.opacity = "";
+
+        });
+
+        // Visuelle Verzerrungen zurücksetzen
+        document.body.style.filter = "";
+        document.body.style.transition = "";
+
+    }, 4000);
+
+}
 
     }, 1000);
 
