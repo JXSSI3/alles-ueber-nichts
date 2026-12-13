@@ -865,7 +865,7 @@ will-change: transform;
 }
 
 /* =========================
-   FINALER ZUSTAND
+   FINALER SCREEN
 ========================= */
 
 #nothing-screen {
@@ -874,7 +874,6 @@ will-change: transform;
 
     width: 100%;
     height: 100%;
-    min-height: 100vh;
 
     background: #000;
     color: #fff;
@@ -888,11 +887,9 @@ will-change: transform;
     opacity: 0;
     visibility: hidden;
 
-    transition:
-        opacity 4s ease,
-        visibility 4s ease;
+    transition: opacity 4s ease;
 
-    overflow: auto;
+    pointer-events: none;
 }
 
 #nothing-screen.active {
@@ -900,39 +897,9 @@ will-change: transform;
     visibility: visible;
 }
 
-.final-content {
-    text-align: center;
-    padding: 30px;
-    max-width: 700px;
-}
-
-.final-eyebrow {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 5px;
-    opacity: 0.4;
-    margin-bottom: 35px;
-}
-
-.final-content h1 {
+#nothing-screen span {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(40px, 8vw, 90px);
-    font-weight: 400;
-    letter-spacing: -3px;
-    margin: 0;
-}
-
-.final-description {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 400;
-    opacity: 0.45;
-    margin-top: 25px;
-}
-
-.final-symbol {
-    display: block;
-    font-size: 22px;
-    margin-top: 65px;
-    opacity: 0.3;
+    font-size: clamp(24px, 5vw, 60px);
+    font-weight: 300;
+    letter-spacing: 3px;
 }
