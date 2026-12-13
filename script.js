@@ -315,20 +315,19 @@ btn.addEventListener("click", () => {
            NICHTS BLEIBT
         ========================= */
 
-        if (seconds === 140) {
+   if (seconds === 140) {
 
-            clearInterval(interval);
+    clearInterval(interval);
 
-            message.textContent =
-                "Du wurdest vom Nichts aufgenommen.";
+    message.textContent =
+        "Du wurdest vom Nichts aufgenommen.";
 
-            setTimeout(() => {
+    setTimeout(() => {
 
-                if (nothingScreen) {
-                    nothingScreen.classList.add("active");
-                }
+        document.getElementById("nothing-screen")
+            .classList.add("active");
 
-            }, 2000);
+    }, 2000);
 
         }
 
