@@ -118,87 +118,222 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================
-   NICHTS TUN – Mini Game
+NICHTS TUN – MINI GAME
 ========================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.getElementById("nothing-btn");
-  const timerDisplay = document.getElementById("nothing-timer");
-  const message = document.getElementById("nothing-message");
 
-  if (!btn || !timerDisplay) return;
+const btn = document.getElementById("nothing-btn");
+const timerDisplay = document.getElementById("nothing-timer");
+const message = document.getElementById("nothing-message");
+const nothingScreen = document.getElementById("nothing-screen");
 
-  let seconds = 0;
-  let interval = null;
-  let isRunning = false;
+if (!btn || !timerDisplay || !message) return;
 
-  const messages = [
+let seconds = 0;
+let interval = null;
+let isRunning = false;
+
+const messages = [
     { time: 10, text: "Du hältst länger durch als erwartet." },
     { time: 30, text: "Das Nichts beginnt, dich wahrzunehmen." },
     { time: 60, text: "Eine ganze Minute. Beeindruckend unproduktiv." },
     { time: 90, text: "Die Seite hält dem Nichts nicht mehr stand." },
-    { time: 120, text: "Du wurdest vom Nichts aufgenommen" }
-  ];
+    { time: 120, text: "Du wurdest vom Nichts aufgenommen." }
+];
 
-  btn.addEventListener("click", () => {
+
+/* =========================
+   TIMER STARTEN
+========================= */
+
+btn.addEventListener("click", () => {
+
     if (isRunning) return;
 
     isRunning = true;
+
     btn.textContent = "LÄUFT…";
     btn.style.opacity = "0.5";
     btn.style.pointerEvents = "none";
 
     interval = setInterval(() => {
-      seconds++;
 
-      // Echten Timer-Text setzen
-      if (seconds === 1) {
-        timerDisplay.textContent = "1 Sekunde im Nichts";
-      } else {
-        timerDisplay.textContent = seconds + " Sekunden im Nichts";
-      }
+        seconds++;
 
-      // Nachrichten anzeigen
-      const msg = messages.find(m => m.time === seconds);
-      if (msg) {
-        message.textContent = msg.text;
-      }
+        // Timer aktualisieren
+        if (seconds === 1) {
+            timerDisplay.textContent = "1 Sekunde im Nichts";
+        } else {
+            timerDisplay.textContent =
+                seconds + " Sekunden im Nichts";
+        }
 
-      // Ab 90 Sekunden: leichte Störungen
-      if (seconds === 90) {
-        document.body.style.transition = "filter 4s";
-        document.body.style.filter = "contrast(1.2) brightness(0.9)";
-      }
 
-      // Ab 110 Sekunden: stärkere Verzerrung
-      if (seconds === 110) {
-        document.body.style.filter = "contrast(1.4) brightness(0.75) blur(1px)";
-        document.querySelectorAll(".section, .navigation, footer").forEach(el => {
-          el.style.transition = "transform 3.5s, opacity 4.5s";
-          el.style.transform = "rotate(" + (Math.random() * 2 - 1) + "deg)";
-        });
-      }
+        /* =========================
+           NACHRICHTEN
+        ========================= */
 
-      // Ab 125 Sekunden: starkes Auseinanderbrechen
-      if (seconds === 125) {
-        document.body.style.filter = "contrast(1.8) brightness(0.5) blur(2px)";
-        document.querySelectorAll(".section, .navigation, footer").forEach(el => {
-          el.style.transform = "rotate(" + (Math.random() * 6 - 3) + "deg) translateY(" + (Math.random() * 30 - 15) + "px)";
-          el.style.opacity = "0.6";
-        });
-        message.textContent = "Die Seite hält dem Nichts nicht mehr stand.";
-      }
+        const msg = messages.find(m => m.time === seconds);
 
-      // Ab 140 Sekunden: Rauswurf
-      if (seconds === 140) {
-        clearInterval(interval);
-        message.textContent = "Du wurdest vom Nichts aufgenommen.";
+        if (msg) {
+            message.textContent = msg.text;
+        }
 
-        setTimeout(() => {
-          window.location.replace("https://www.google.com/search?q=alles+%C3%BCber+nichts");
-        }, 2500);
-      }
+
+        /* =========================
+           90 SEKUNDEN
+           ERSTE STÖRUNGEN
+        ========================= */
+
+        if (seconds === 90) {
+
+            document.body.style.transition = "filter 4s ease";
+            document.body.style.filter =
+                "contrast(1.2) brightness(0.9)";
+
+        }
+
+
+        /* =========================
+           110 SEKUNDEN
+           ERSTE VERZERRUNGEN
+        ========================= */
+
+        if (seconds === 110) {
+
+            document.body.style.filter =
+                "contrast(1.4) brightness(0.75) blur(1px)";
+
+            document.querySelectorAll(
+                ".section, .navigation, footer"
+            ).forEach(el => {
+
+                el.style.transition =
+                    "transform 3.5s, opacity 4.5s";
+
+                el.style.transform =
+                    "rotate(" + (Math.random() * 4 - 2) + "deg)";
+
+            });
+
+        }
+
+
+        /* =========================
+           125 SEKUNDEN
+           ZERFALL DER WEBSITE
+        ========================= */
+
+        if (seconds === 125) {
+
+            document.body.style.filter =
+                "contrast(1.8) brightness(0.5) blur(2px)";
+
+            const random = (min, max) =>
+                Math.random() * (max - min) + min;
+
+
+            // Alle Website-Elemente
+            const elements = document.querySelectorAll(
+                ".section, .navigation, footer"
+            );
+
+            elements.forEach(el => {
+
+                el.classList.add("decay");
+
+                el.style.setProperty(
+                    "--x", random(-100, 100) + "px"
+                );
+
+                el.style.setProperty(
+                    "--y", random(-100, 100) + "px"
+                );
+
+                el.style.setProperty(
+                    "--x2", random(-150, 150) + "px"
+                );
+
+                el.style.setProperty(
+                    "--y2", random(-150, 150) + "px"
+                );
+
+                el.style.setProperty(
+                    "--x3", random(-200, 200) + "px"
+                );
+
+                el.style.setProperty(
+                    "--y3", random(-200, 200) + "px"
+                );
+
+                el.style.setProperty(
+                    "--rotation", random(-45, 45) + "deg"
+                );
+
+                el.style.setProperty(
+                    "--duration", random(3, 8) + "s"
+                );
+
+                el.style.opacity = "0.7";
+
+            });
+
+
+            // BLOBS: Eigenständige Bewegung
+            document.querySelectorAll(".blob").forEach(blob => {
+
+                blob.classList.add("blob-decay");
+
+                blob.style.setProperty(
+                    "--blob-x", random(-300, 300) + "px"
+                );
+
+                blob.style.setProperty(
+                    "--blob-y", random(-300, 300) + "px"
+                );
+
+                blob.style.setProperty(
+                    "--blob-rotation", random(-180, 180) + "deg"
+                );
+
+                blob.style.setProperty(
+                    "--blob-duration", random(4, 10) + "s"
+                );
+
+            });
+
+
+            message.textContent =
+                "Die Seite hält dem Nichts nicht mehr stand.";
+
+        }
+
+
+        /* =========================
+           140 SEKUNDEN
+           NICHTS BLEIBT
+        ========================= */
+
+        if (seconds === 140) {
+
+            clearInterval(interval);
+
+            message.textContent =
+                "Du wurdest vom Nichts aufgenommen.";
+
+            setTimeout(() => {
+
+                if (nothingScreen) {
+                    nothingScreen.classList.add("active");
+                }
+
+            }, 2000);
+
+        }
 
     }, 1000);
-  });
+
+});
+
 });
