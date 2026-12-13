@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { time: 10, text: "Du hältst länger durch als erwartet." },
     { time: 30, text: "Das Nichts beginnt, dich wahrzunehmen." },
     { time: 60, text: "Eine ganze Minute. Beeindruckend unproduktiv." },
-    { time: 90, text: "Die Struktur der Seite wird instabil." },
-    { time: 120, text: "Alles beginnt sich aufzulösen." }
+    { time: 90, text: "Die Seite hält dem Nichts nicht mehr stand." },
+    { time: 120, text: "Du wurdest vom Nichts aufgenommen" }
   ];
 
   btn.addEventListener("click", () => {
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Ab 90 Sekunden: leichte Störungen
       if (seconds === 90) {
-        document.body.style.transition = "filter 2s";
+        document.body.style.transition = "filter 4s";
         document.body.style.filter = "contrast(1.2) brightness(0.9)";
       }
 
@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (seconds === 110) {
         document.body.style.filter = "contrast(1.4) brightness(0.75) blur(1px)";
         document.querySelectorAll(".section, .navigation, footer").forEach(el => {
-          el.style.transition = "transform 1.5s, opacity 1.5s";
+          el.style.transition = "transform 3.5s, opacity 4.5s";
           el.style.transform = "rotate(" + (Math.random() * 2 - 1) + "deg)";
         });
       }
