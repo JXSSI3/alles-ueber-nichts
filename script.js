@@ -323,33 +323,17 @@ if (seconds === 140) {
     // Endscreen vorbereiten
     const nothingScreen = document.getElementById("nothing-screen");
 
+    // Scrollen sofort verhindern
+    document.documentElement.classList.add("final-state");
+    document.body.classList.add("final-state");
+
+    // Alle laufenden Animationen beenden
+    document.getAnimations().forEach(animation => {
+        animation.cancel();
+    });
+
     // Schwarzen Bildschirm einblenden
     nothingScreen.classList.add("active");
-
-    // Warten, bis der Bildschirm vollständig schwarz ist
-    setTimeout(() => {
-
-        // Chaoszustand im Hintergrund zurücksetzen
-        document.body.classList.remove("chaos-mode");
-
-        // Zerfallsanimationen entfernen
-        document.querySelectorAll(".decay, .blob-decay").forEach(el => {
-
-            el.classList.remove("decay", "blob-decay");
-
-            // Ursprüngliche CSS-Einstellungen wiederherstellen
-            el.style.animation = "";
-            el.style.transform = "";
-            el.style.translate = "";
-            el.style.opacity = "";
-
-        });
-
-        // Visuelle Verzerrungen zurücksetzen
-        document.body.style.filter = "";
-        document.body.style.transition = "";
-
-    }, 4000);
 
 }
 
